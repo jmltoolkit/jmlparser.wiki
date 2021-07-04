@@ -3,7 +3,7 @@ the Java Modelling Language (JML). JML is a formal specification
 for Java to decribe the functional behavior, e.g., 
 pre- and post-conditions of methods, class and loop invariants.
 
-The bases of this project is the [Java Parser]https://github.com/javaparser/javaparser)
+The bases of this project is the [Java Parser](https://github.com/javaparser/javaparser)
 project, which is extended in the following ways:
 
 * new lexer and grammar rules 
