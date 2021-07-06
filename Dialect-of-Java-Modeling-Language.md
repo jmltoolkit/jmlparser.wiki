@@ -33,6 +33,20 @@ You are responsible to raise an error, if you can not handle such constructs.
 
 ### `requires` non-split contracts
 
+
+### OpenJML
+
+* `non_null_by_default` not supported
+* `static public datatype N {}` not supported
+* Multi-line contracts with a single-line comment
+* Modifier should not be part of the contract
+* ```
+    //@ model public static void conversionBad4(nullable String s, Object o) {
+    //@   ghost string s4 = o; // error
+    //@}
+  ```
+* `//@ reachable;`
+* Modifier `static_initializer` `readonly`
 ## Extensions to JML reference
 
 ### Infix operators
