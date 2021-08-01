@@ -37,6 +37,7 @@ You are responsible to raise an error, if you can not handle such constructs.
 
 * no support for `merge_points`
 * no support for information flow
+* unclear whether to support `x instanceof int`
 
 ### OpenJML
 
