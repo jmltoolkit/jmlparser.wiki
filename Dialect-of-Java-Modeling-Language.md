@@ -33,6 +33,10 @@ You are responsible to raise an error, if you can not handle such constructs.
 
 ### `requires` non-split contracts
 
+### KeY
+
+* no support for `merge_points`
+* no support for information flow
 
 ### OpenJML
 
