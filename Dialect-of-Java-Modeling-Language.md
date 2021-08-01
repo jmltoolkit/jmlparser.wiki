@@ -39,6 +39,7 @@ You are responsible to raise an error, if you can not handle such constructs.
 * no support for information flow
 * unclear whether to support `x instanceof int`
 * no modifiers in contracts
+* modifier have to be before the return type. KeY is arbitrary.
 
 ### OpenJML
 
