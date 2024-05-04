@@ -47,10 +47,62 @@ classDiagram
     JmlContract <-- HasContract : "hasContract"
 
 ``` 
+## Extension of Java Expression 
+
+```mermaid 
+classDiagram 
+
+class JmlQuantifiedExpr {
+    bound : List~Parameter~
+}
+
+class Quantifier {
+   <<enumeration>>
+        FORALL
+        EXISTS
+        NUM_OF
+        MIN
+        MAX
+        SUM
+        BSUM
+        UNION
+        SEQDEF
+        PRODUCT
+        CHOOSE
+}
+
+class JmlMultiCompareExpr {
+   operators: List~Operator~
+}
+
+Expression "*" <-- JmlMultiCompareExpr
 
 
+class JmlSetComprehensionExpr {
+	VariableDeclarator binding
+}
+JmlSetComprehensionExpr --> Expression : predicate
 
+JmlQuantifiedExpr --> Quantifier
+JmlQuantifiedExpr --> Expression : terms
 
+Expression <|-- JmlQuantifiedExpr 
+Expression <|-- JmlSetComprehensionExpr 
+Expression <|-- JmlMultiCompareExpr
+
+class JmlLetExpr {
+  label : SimpleName
+}
+JmlLetExpr --|> Expression 
+JmlLetExpr --> Expression : namedTerm
+``` 
+
+JmlMultiCompareExpr "*" --> "1" JmlClauseKind
+JmlMultiCompareExpr "*" --> "*" Java.Expression
+
+class JmlMultiExprClause extends JmlClause {
+        heaps : NodeList<SimpleName>
+}
 
 
 
@@ -132,20 +184,6 @@ class JmlQuantifiedExpr extends Java.Expression {
     variables : List<Java.Parameter>
     expressions : List<Java.Expression>
 }
-JmlQuantifiedExpr -> Quantifier
-enum Quantifier {
-        FORALL
-        EXISTS
-        NUM_OF
-        MIN
-        MAX
-        SUM
-        BSUM
-        UNION
-        SEQDEF
-        PRODUCT
-        CHOOSE
-}
 
 abstract class JmlClause {
 	name : SimpleName
@@ -213,11 +251,6 @@ class JmlClauseIf extends JmlClause {
 	then : Java.Expression
 	cond : Java.Expression
 }
-class JmlMultiExprClause extends JmlClause {
-        heaps : NodeList<SimpleName>
-}
-JmlMultiCompareExpr "*" -> "1" JmlClauseKind
-JmlMultiCompareExpr "*" -> "*" Java.Expression
 
 class JmlSimpleExprClause extends JmlClause {
 	/'expression : Java.Expression'/
@@ -248,12 +281,8 @@ class JmlSignalsClause extends JmlClause {
 class JmlSignalsOnlyClause extends JmlClause {
 	type: Java.Type
 }
-class JmlMultiCompareExpr extends Java.Expression
+
 class JmlImportDeclaration
-class JmlSetComprehension extends Java.Expression {
-	binding : Java.VariableDeclarator
-	predicate : Java.Expression
-}
 
 class JmlLogicType extends Java.Type
 JmlLogicType -> LogicPrimitiveType
