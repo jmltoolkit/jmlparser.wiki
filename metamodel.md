@@ -30,11 +30,22 @@ classDiagram
 	class Callable { 
 		<<abstract>> 
 	}
-        
+
+    HasContract <|-- Callable
+    HasContract <|-- WhileStmt
+    HasContract <|-- DoWhileStmt
+    HasContract <|-- ForStmt
+    HasContract <|-- ForEachStmt
+    HasContract <|-- BlockStmt
+    BodyDeclaration <|-- Callable
+
     Callable <|-- Method
     Callable <|-- Constructor
     Statement <|-- BlockStmt
     BlockStmt --> Statement
+
+    JmlContract <-- HasContract : "hasContract"
+
 ``` 
 
 
